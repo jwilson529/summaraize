@@ -38,7 +38,7 @@ Click **Save Changes** to retain your key and selected model. Searching or testi
 
 Your content passes through OpenRouter to the model provider. Your account privacy settings, model availability, and credit limits apply. Model requests must return five valid takeaways before the plugin saves them.
 
-## Upgrading to 1.5.0
+## Upgrading to 1.5.x
 
 Existing provider selections, API keys, OpenAI model choices, display settings, and saved summaries are retained. OpenRouter is optional; switching providers does not erase the other providers' saved credentials. GPT-5 mini remains the default for new OpenAI configurations; GPT-6 Astra is an optional selection.
 
@@ -46,7 +46,7 @@ Gemini now uses Gemini 3.5 Flash-Lite because the previously hard-coded Gemini 2
 
 ## Requirements
 
-- WordPress 5.0 or newer, tested through WordPress 7.1
+- WordPress 5.0 or newer, tested through WordPress 7.2
 - PHP 7.2 or newer
 - An OpenAI, Google Gemini, or OpenRouter API key
 
@@ -112,6 +112,17 @@ SummarAIze sends post content to the AI provider you configure so it can generat
 - `npm run dist` builds an install-ready archive at `dist/summaraize.zip`
 
 ## Changelog
+
+### 1.5.1
+
+- Verified compatibility with WordPress 7.2.
+- Updated how the plugin builds OpenAI, Gemini, and OpenRouter requests while preserving existing keys and model choices.
+- Added automated checks for the release ZIP, provider authentication, and the OpenRouter key settings link.
+
+### 1.5.0
+
+- Added OpenRouter model search, connection tests, and sample takeaways.
+- Added GPT-6 Astra, updated the Gemini model, and improved API key validation.
 
 ### 1.4.6
 

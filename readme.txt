@@ -3,7 +3,7 @@ Contributors: jwilson529
 Tags: ai, summary, openai, gemini, tldr
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -36,7 +36,7 @@ Test model generates five sample takeaways using the same response validation as
 
 Click Save Changes to retain the key and model before generating post summaries. Searching or testing alone does not save these settings.
 
-== Upgrading to 1.5.0 ==
+== Upgrading to 1.5.x ==
 
 Existing provider selections, API keys, OpenAI model choices, display settings, and saved summaries are retained. OpenRouter is optional. Switching providers preserves inactive providers' credentials. GPT-5 mini remains the default for new OpenAI configurations; GPT-6 Astra is optional.
 
@@ -109,6 +109,11 @@ SummarAIze sends post content to the AI provider you configure for summary gener
 4. Reorder takeaway points before publishing.
 
 == Changelog ==
+
+= 1.5.1 =
+* Verified compatibility with WordPress 7.2.
+* Updated how the plugin builds OpenAI, Gemini, and OpenRouter requests while preserving existing keys and model choices.
+* Added automated checks for the release ZIP, provider authentication, and the OpenRouter key settings link.
 
 = 1.5.0 =
 * Replaced the OpenRouter autocomplete with separate catalog search and selection, preserving manual model IDs and test status while browsing.
@@ -203,6 +208,9 @@ SummarAIze sends post content to the AI provider you configure for summary gener
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.5.1 =
+WordPress 7.2 compatibility update. Your saved summaries, provider settings, and model choices stay in place.
 
 = 1.5.0 =
 Adds OpenRouter with model compatibility tests and sample previews, GPT-6 Astra support, and updated Gemini support. Existing provider selections remain in place.

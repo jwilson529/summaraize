@@ -12,7 +12,11 @@ defined( 'ABSPATH' ) || exit;
  * Connects SummarAIze to OpenRouter without provider-specific model restrictions.
  */
 class Summaraize_OpenRouter_Settings {
-	const API_URL          = 'https://openrouter.ai/api/v1/';
+
+	/** OpenRouter hosts both the API and the account settings page. */
+	private const OPENROUTER_URL = 'https://openrouter.ai'; // phpcs:ignore PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- Support user-selected OpenRouter models and per-plugin keys on WordPress 5.0+.
+
+	const API_URL          = self::OPENROUTER_URL . '/api/v1/';
 	const MODELS_CACHE_KEY = 'summaraize_openrouter_models';
 
 	/**
@@ -107,7 +111,13 @@ class Summaraize_OpenRouter_Settings {
 	public function key_field() {
 		printf( '<input type="password" class="regular-text" id="summaraize_openrouter_api_key" name="summaraize_openrouter_api_key" autocomplete="new-password" value="%s" />', esc_attr( get_option( 'summaraize_openrouter_api_key', '' ) ) );
 		echo '<p class="description">';
-		echo wp_kses_post( __( 'Use your own <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">OpenRouter API key</a>. Content is sent through OpenRouter to the model provider. Usage is billed to your OpenRouter account.', 'summaraize' ) );
+		echo wp_kses_post(
+			sprintf(
+				/* translators: %s: URL of the OpenRouter API keys page. */
+				__( 'Use your own <a href="%s" target="_blank" rel="noopener noreferrer">OpenRouter API key</a>. Content is sent through OpenRouter to the model provider. Usage is billed to your OpenRouter account.', 'summaraize' ),
+				esc_url( self::OPENROUTER_URL . '/settings/keys' )
+			)
+		);
 		echo '</p>';
 	}
 

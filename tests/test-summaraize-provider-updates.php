@@ -10,6 +10,33 @@ defined( 'ABSPATH' ) || exit;
 /** Tests provider request contracts. */
 class Test_Summaraize_Provider_Updates extends WP_UnitTestCase {
 	/**
+	 * The model lookup authenticates via a header and stays separate from generation.
+	 *
+	 * @return void
+	 */
+	public function test_openai_model_lookup() {
+		delete_transient( Summaraize_OpenAI_Settings::OPENAI_MODELS_CACHE_KEY );
+		$mock = function ( $preempt, $args, $url ) {
+			$this->assertSame( 'GET', $args['method'] );
+			$this->assertSame( 'https://api.openai.com/v1/models', $url );
+			$this->assertSame( 'Bearer test-key', $args['headers']['Authorization'] );
+			return array(
+				'response' => array( 'code' => 200 ),
+				'body'     => '{"data":[{"id":"gpt-5-mini"}]}',
+			);
+		};
+		add_filter( 'pre_http_request', $mock, 10, 3 );
+		try {
+			$this->assertSame( array( 'gpt-5-mini' ), Summaraize_OpenAI_Settings::validate_openai_api_key( 'test-key' ) );
+			$this->assertSame( 'https://api.openai.com/v1/chat/completions', Summaraize_OpenAI_Settings::OPENAI_CHAT_COMPLETIONS_ENDPOINT );
+		} finally {
+			remove_filter( 'pre_http_request', $mock, 10 );
+			delete_transient( Summaraize_OpenAI_Settings::OPENAI_MODELS_CACHE_KEY );
+			delete_transient( 'summaraize_openai_models_key' );
+		}
+	}
+
+	/**
 	 * GPT-6 uses supported parameters and remains selectable.
 	 *
 	 * @return void

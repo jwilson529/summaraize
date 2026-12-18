@@ -545,8 +545,10 @@ msgstr ""
 msgid "Enter an OpenRouter model ID in provider/model format. The previous model has been kept."
 msgstr ""
 
-#: admin/class-summaraize-openrouter-settings.php:110
-msgid "Use your own <a href=\"https://openrouter.ai/settings/keys\" target=\"_blank\" rel=\"noopener noreferrer\">OpenRouter API key</a>. Content is sent through OpenRouter to the model provider. Usage is billed to your OpenRouter account."
+#. translators: %s: URL of the OpenRouter API keys page.
+#: admin/class-summaraize-openrouter-settings.php:117
+#, php-format
+msgid "Use your own <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">OpenRouter API key</a>. Content is sent through OpenRouter to the model provider. Usage is billed to your OpenRouter account."
 msgstr ""
 
 #: admin/class-summaraize-openrouter-settings.php:121

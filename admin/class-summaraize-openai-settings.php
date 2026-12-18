@@ -23,11 +23,14 @@ defined( 'ABSPATH' ) || exit;
  */
 class Summaraize_OpenAI_Settings extends Summaraize_Admin_Settings {
 
+	/** OpenAI model listing and generation use the same API version. */
+	private const OPENAI_API_URL = 'https://api.openai.com/v1/'; // phpcs:ignore PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- Support the plugin's own OpenAI key on WordPress 5.0+.
+
 	/**
 	 * OpenAI API endpoints.
 	 */
-	const OPENAI_CHAT_COMPLETIONS_ENDPOINT   = 'https://api.openai.com/v1/chat/completions';
-	const OPENAI_MODELS_ENDPOINT             = 'https://api.openai.com/v1/models';
+	const OPENAI_CHAT_COMPLETIONS_ENDPOINT   = self::OPENAI_API_URL . 'chat/completions';
+	const OPENAI_MODELS_ENDPOINT             = self::OPENAI_API_URL . 'models';
 	const OPENAI_DEFAULT_MODEL               = 'gpt-5-mini';
 	const OPENAI_MODELS_CACHE_KEY            = 'summaraize_openai_models_v2';
 	const OPENAI_LOCKED_MODELS               = array(

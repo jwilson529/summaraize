@@ -17,15 +17,18 @@ defined( 'ABSPATH' ) || exit;
  */
 class Summaraize_Google_Gemini_Settings extends Summaraize_Admin_Settings {
 
-	/**
-	 * Gemini API endpoint for the configured model.
-	 */
-	const GEMINI_API_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent';
+	/** Gemini model listing and generation share the same API version. */
+	private const GEMINI_MODELS_URL = 'https://generativelanguage.googleapis.com/v1beta/models'; // phpcs:ignore PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- Support the plugin's own Gemini key on WordPress 5.0+.
 
 	/**
 	 * Default Gemini model used for summary generation.
 	 */
 	const GEMINI_DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+
+	/**
+	 * Gemini API endpoint for the configured model.
+	 */
+	const GEMINI_API_ENDPOINT = self::GEMINI_MODELS_URL . '/' . self::GEMINI_DEFAULT_MODEL . ':generateContent';
 
 	/**
 	 * Handles AJAX request to validate the Google Gemini API key.
@@ -82,7 +85,7 @@ class Summaraize_Google_Gemini_Settings extends Summaraize_Admin_Settings {
 			return true;
 		}
 		$response = wp_remote_get(
-			'https://generativelanguage.googleapis.com/v1beta/models',
+			self::GEMINI_MODELS_URL,
 			array(
 				'headers' => array( 'x-goog-api-key' => $api_key ),
 				'timeout' => 30,

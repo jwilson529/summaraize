@@ -44,6 +44,14 @@ jobs:
       - name: Build release zip
         run: npm run dist
 
+      - name: Extract release ZIP for Plugin Check
+        run: unzip -q dist/summaraize.zip -d plugin-check-build
+
+      - name: Run WordPress Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: './plugin-check-build/summaraize'
+
       - name: Upload release zip artifact
         uses: actions/upload-artifact@v7
         with:

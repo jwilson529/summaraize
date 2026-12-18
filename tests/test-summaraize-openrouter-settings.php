@@ -220,4 +220,17 @@ class Test_Summaraize_OpenRouter_Settings extends WP_UnitTestCase {
 			delete_option( 'summaraize_openrouter_test' );
 		}
 	}
+
+	/**
+	 * The settings link must open the keys page on the provider's website.
+	 *
+	 * @return void
+	 */
+	public function test_openrouter_key_page_link() {
+		ob_start();
+		( new Summaraize_OpenRouter_Settings() )->key_field();
+		$html = ob_get_clean();
+
+		$this->assertStringContainsString( 'href="https://openrouter.ai/settings/keys"', $html );
+	}
 }
